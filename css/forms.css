@@ -1,0 +1,152 @@
+/* ===== 7. Form controls ===== */
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit; /* 16px text also stops phones from zooming in */
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  color: var(--ink);
+  background-color: #f8f9fd;
+  border: 1px solid #aab1cc;
+  border-radius: 12px;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--brand);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  background-color: #ffffff;
+}
+
+::placeholder {
+  color: #6b7391;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.invalid {
+  border: 2px solid var(--error);
+  background-color: #fff5f4;
+}
+
+.field-error {
+  min-height: 1.4em;
+  margin: 3px 0 8px;
+  color: var(--error);
+  font-size: 0.85rem;
+}
+
+/* ===== 8. Buttons ===== */
+button {
+  min-height: 44px;
+  padding: 8px 18px;
+  font-weight: 650;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.primary-button {
+  width: 100%;
+  min-height: 52px;
+  color: #ffffff;
+  background: var(--brand);
+  border: 0;
+  box-shadow: 0 10px 20px -10px var(--brand);
+}
+
+.primary-button:hover {
+  background: var(--brand-dark);
+}
+
+.secondary-button {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid #aab1cc;
+}
+
+.secondary-button:hover {
+  background: #e4e7f5;
+}
+
+/* Visible outline for keyboard users */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* ===== 9. Messages ===== */
+.message {
+  margin: 16px 0;
+  padding: 12px 16px;
+  font-weight: 600;
+  border-radius: 12px;
+}
+
+.message.success {
+  color: #0d5232;
+  background: #e3f6ec;
+  border: 1px solid #8fd1ae;
+}
+
+.message.info {
+  color: var(--brand-dark);
+  background: #e6e9fb;
+  border: 1px solid #b6bfee;
+}
+
+.message.error {
+  color: #85190f;
+  background: #fdecea;
+  border: 1px solid #f0a9a2;
+}
+
+.empty-message {
+  margin: 0;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--muted);
+  border: 2px dashed #bcc2da;
+  border-radius: 18px;
+}
+
+/* ===== 10. Search ===== */
+.search-label {
+  margin-top: 14px;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.search-row input {
+  flex: 1;
+  min-width: 0;
+  background-color: var(--surface);
+}

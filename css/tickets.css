@@ -1,0 +1,143 @@
+/* ===== 11. Ticket cards ===== */
+#studentList,
+#staffList {
+  display: grid;
+  gap: 16px;
+}
+
+.ticket {
+  min-width: 0;
+  padding: 0 20px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  overflow-wrap: anywhere; /* long words never break the layout */
+}
+
+/* The tear-off strip of the ticket, with a dashed line */
+.ticket-top {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 -20px;
+  padding: 14px 20px;
+  border-bottom: 2px dashed var(--line);
+}
+
+/* Round cut-outs at both ends of the dashed line */
+.ticket-top::before,
+.ticket-top::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  width: 18px;
+  height: 18px;
+  background: var(--background);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.ticket-top::before {
+  left: -10px;
+}
+
+.ticket-top::after {
+  right: -10px;
+}
+
+.ticket-id {
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-dark);
+}
+
+.ticket h3 {
+  margin: 18px 0 4px;
+  font-size: 1.15rem;
+}
+
+.ticket-info {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.ticket-description {
+  margin: 12px 0 0;
+  white-space: pre-wrap; /* keeps the line breaks typed by the student */
+}
+
+/* ===== 12. Status colours ===== */
+.open {
+  --status: #c0362c;
+  --tint: #fde9e7;
+  --status-text: #9b241c;
+}
+
+.progress,
+.ticket-progress {
+  --status: #b86e00;
+  --tint: #fff0cf;
+  --status-text: #7a4800;
+}
+
+.resolved,
+.ticket-resolved {
+  --status: #13804f;
+  --tint: #ddf4e8;
+  --status-text: #0b5c38;
+}
+
+.ticket-open {
+  --status: #c0362c;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--status-text);
+  background: var(--tint);
+  border-radius: 99px;
+}
+
+.badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--status);
+  border-radius: 50%;
+}
+
+/* ===== 13. Progress track ===== */
+.track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track li {
+  padding-top: 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  border-top: 5px solid var(--line);
+  border-radius: 4px;
+}
+
+.track li.done {
+  color: var(--ink);
+  font-weight: 650;
+  border-top-color: var(--status);
+}

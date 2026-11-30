@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2f45c5">
+  <title>Staff | Campus Helpdesk</title>
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/header.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/forms.css">
+  <link rel="stylesheet" href="./css/tickets.css">
+  <link rel="stylesheet" href="./css/staff.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="top-bar">
+        <p class="brand">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#ffffff"/>
+            <path d="M9 17l5 5 10-11" fill="none" stroke="#2f45c5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Campus Helpdesk
+        </p>
+
+        <!-- Shown after signing in -->
+        <div id="accountBar" class="account" hidden>
+          <span class="account-text"><strong id="roleLabel"></strong> <span id="accountEmail"></span></span>
+          <button type="button" id="logoutButton">Log out</button>
+        </div>
+      </div>
+
+      <h1>Campus Helpdesk &amp; Complaint Tracker</h1>
+      <p class="intro">Report a campus problem, get a ticket ID, and follow it until it is resolved.</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <p class="notice">
+      <strong>Classroom project.</strong> Complaints are saved in an online database.
+      Students see their own tickets and authorised staff see all of them.
+      Please use <strong>fictional information</strong> only.
+    </p>
+
+    <noscript>
+      <p class="message error">Please turn on JavaScript to use this project.</p>
+    </noscript>
+
+    <!-- General messages: setup problems and loading errors -->
+    <div id="appMessageArea">
+      <p id="appMessage" class="message" role="status">Loading...</p>
+      <button type="button" id="retryButton" class="secondary-button" hidden>Try again</button>
+    </div>
+
+    <!-- ========== STAFF VIEW (authorised accounts only) ========== -->
+    <section id="staffView" hidden>
+
+      <div class="counts">
+        <div class="count-box open">
+          <span id="openCount" class="count-number">0</span>
+          <span>Open</span>
+        </div>
+        <div class="count-box progress">
+          <span id="progressCount" class="count-number">0</span>
+          <span>In Progress</span>
+        </div>
+        <div class="count-box resolved">
+          <span id="resolvedCount" class="count-number">0</span>
+          <span>Resolved</span>
+        </div>
+      </div>
+
+      <div class="staff-board">
+        <div class="list-heading">
+          <h2>Manage Complaints</h2>
+          <button type="button" class="secondary-button refresh-button">Refresh</button>
+        </div>
+        <p class="hint">Press a status button on any ticket. The change is saved immediately.</p>
+
+        <p id="staffMessage" class="message" role="status" hidden></p>
+        <p id="staffEmpty" class="empty-message" hidden></p>
+        <div id="staffList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>TY BCA Project No. 116. Built with HTML, CSS and JavaScript.</p>
+  </footer>
+
+  <!-- Official Supabase library (fixed version), then our own files -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/helpers.js"></script>
+  <script src="./js/supabase-client.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/ticket-card.js"></script>
+  <script src="./js/tickets-data.js"></script>
+  <script src="./js/staff-page.js"></script>
+</body>
+</html>

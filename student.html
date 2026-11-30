@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2f45c5">
+  <title>Student | Campus Helpdesk</title>
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/header.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/forms.css">
+  <link rel="stylesheet" href="./css/tickets.css">
+  <link rel="stylesheet" href="./css/staff.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="top-bar">
+        <p class="brand">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#ffffff"/>
+            <path d="M9 17l5 5 10-11" fill="none" stroke="#2f45c5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Campus Helpdesk
+        </p>
+
+        <!-- Shown after signing in -->
+        <div id="accountBar" class="account" hidden>
+          <span class="account-text"><strong id="roleLabel"></strong> <span id="accountEmail"></span></span>
+          <button type="button" id="logoutButton">Log out</button>
+        </div>
+      </div>
+
+      <h1>Campus Helpdesk &amp; Complaint Tracker</h1>
+      <p class="intro">Report a campus problem, get a ticket ID, and follow it until it is resolved.</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <p class="notice">
+      <strong>Classroom project.</strong> Complaints are saved in an online database.
+      Students see their own tickets and authorised staff see all of them.
+      Please use <strong>fictional information</strong> only.
+    </p>
+
+    <noscript>
+      <p class="message error">Please turn on JavaScript to use this project.</p>
+    </noscript>
+
+    <!-- General messages: setup problems and loading errors -->
+    <div id="appMessageArea">
+      <p id="appMessage" class="message" role="status">Loading...</p>
+      <button type="button" id="retryButton" class="secondary-button" hidden>Try again</button>
+    </div>
+
+    <!-- ========== STUDENT VIEW ========== -->
+    <section id="studentView" class="student-layout" hidden>
+
+      <div class="card form-card">
+        <h2>Submit a Complaint</h2>
+        <p class="hint">All fields are required.</p>
+
+        <form id="complaintForm" novalidate>
+          <label for="titleInput">Title</label>
+          <input type="text" id="titleInput" maxlength="80" placeholder="Example: Fan not working in Room 12">
+          <p id="titleError" class="field-error"></p>
+
+          <label for="categoryInput">Category</label>
+          <select id="categoryInput">
+            <option value="">-- Select a category --</option>
+            <option value="Classroom">Classroom</option>
+            <option value="Computer Lab">Computer Lab</option>
+            <option value="Library">Library</option>
+            <option value="Hostel">Hostel</option>
+            <option value="Canteen">Canteen</option>
+            <option value="Cleanliness">Cleanliness</option>
+            <option value="Other">Other</option>
+          </select>
+          <p id="categoryError" class="field-error"></p>
+
+          <label for="descriptionInput">Description</label>
+          <textarea id="descriptionInput" rows="4" maxlength="500" placeholder="Describe the problem (use fictional details)"></textarea>
+          <p id="descriptionError" class="field-error"></p>
+
+          <button type="submit" id="submitButton" class="primary-button">Submit Complaint</button>
+        </form>
+
+        <p id="formMessage" class="message" role="status" hidden></p>
+      </div>
+
+      <div class="list-column">
+        <div class="list-heading">
+          <h2>My Tickets</h2>
+          <button type="button" class="secondary-button refresh-button">Refresh</button>
+        </div>
+        <p id="studentListMessage" class="message error" role="alert" hidden></p>
+
+        <label for="searchInput" class="search-label">Search by ticket ID</label>
+        <div class="search-row">
+          <input type="search" id="searchInput" placeholder="Example: CH-1001">
+          <button type="button" id="clearSearchButton" class="secondary-button">Clear</button>
+        </div>
+
+        <p id="studentEmpty" class="empty-message" hidden></p>
+        <div id="studentList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>TY BCA Project No. 116. Built with HTML, CSS and JavaScript.</p>
+  </footer>
+
+  <!-- Official Supabase library (fixed version), then our own files -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/helpers.js"></script>
+  <script src="./js/supabase-client.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/ticket-card.js"></script>
+  <script src="./js/tickets-data.js"></script>
+  <script src="./js/student-page.js"></script>
+</body>
+</html>

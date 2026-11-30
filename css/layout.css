@@ -1,0 +1,45 @@
+#appMessageArea {
+  margin-bottom: 20px;
+}
+
+.login-card {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ===== 6. Layout ===== */
+.student-layout {
+  display: grid;
+  gap: 32px;
+}
+
+/* min-width: 0 stops long text from stretching a column */
+.student-layout > * {
+  min-width: 0;
+}
+
+.card {
+  padding: 24px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.hint {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}

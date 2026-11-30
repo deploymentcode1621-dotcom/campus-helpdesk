@@ -1,0 +1,76 @@
+/* ===== 14. Staff view ===== */
+.counts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.count-box {
+  padding: 16px 6px;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: var(--status-text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-bottom: 5px solid var(--status);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.count-number {
+  display: block;
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* On the staff screen the status buttons replace the track */
+#staffList .track {
+  display: none;
+}
+
+.status-control {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: auto; /* lines the buttons up at the bottom of the card */
+  padding: 4px;
+  background: var(--background);
+  border-radius: 14px;
+}
+
+.status-control button {
+  padding: 8px 4px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+}
+
+.status-control button:hover {
+  background: var(--surface);
+}
+
+.status-control button[aria-pressed="true"] {
+  color: #ffffff;
+  background: var(--status);
+}
+
+/* Dark text on amber is easier to read */
+.status-control .progress[aria-pressed="true"] {
+  color: #1f1300;
+  background: #ffc247;
+}
+
+#staffList .ticket {
+  display: flex;
+  flex-direction: column;
+}
+
+#staffList .ticket-description {
+  margin-bottom: 20px;
+}
